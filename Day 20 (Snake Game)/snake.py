@@ -1,12 +1,13 @@
 from turtle import Turtle
-start_pos = [(0, 0), (-20, 0), (-40, 0)]
+START_POS = [(0, 0), (-20, 0), (-40, 0)]
+MOVE_POS = 20
 class Snake:
     def __init__(self):
         self.segments = []
         self.create_snake()
 
     def create_snake(self):
-        for pos in start_pos:
+        for pos in START_POS:
             new_segment = Turtle("square")
             new_segment.color("white")
             new_segment.penup()
@@ -17,4 +18,4 @@ class Snake:
             new_x = self.segments[seg_num - 1].xcor()
             new_y = self.segments[seg_num - 1].ycor()
             self.segments[seg_num].goto(new_x, new_y)
-        self.segments[0].forward(20)
+        self.segments[0].forward(MOVE_POS)
