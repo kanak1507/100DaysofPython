@@ -1,46 +1,36 @@
-from turtle import Turtle
-
-START_POS = [(0, 0), (-20, 0), (-40, 0)]
-MOVE_POS = 20
-UP = 90
-DOWN = 270
-LEFT = 180
-RIGHT = 0
-
-
-class Snake:
-    def __init__(self):
-        self.segments = []
-        self.create_snake()
-        self.snake_head = self.segments[0]
-
-    def create_snake(self):
-        for pos in START_POS:
-            new_segment = Turtle("square")
-            new_segment.color("white")
-            new_segment.penup()
-            new_segment.goto(pos)
-            self.segments.append(new_segment)
-
-    def move(self):
-        for seg_num in range(len(self.segments) - 1, 0, -1):
-            new_x = self.segments[seg_num - 1].xcor()
-            new_y = self.segments[seg_num - 1].ycor()
-            self.segments[seg_num].goto(new_x, new_y)
-        self.snake_head.forward(MOVE_POS)
-
-    def up(self):
-        if self.snake_head.heading() != DOWN:
-            self.snake_head.setheading(UP)
-
-    def down(self):
-        if self.snake_head.heading() != UP:
-            self.snake_head.setheading(DOWN)
-
-    def left(self):
-        if self.snake_head.heading() != RIGHT:
-            self.snake_head.setheading(LEFT)
-
-    def right(self):
-        if self.snake_head.heading() != LEFT:
-            self.snake_head.setheading(RIGHT)
+from turtle import Screen
+from snake import Snake
+import time
+from food import Food
+from score import Score
+screen = Screen()
+screen.setup(width=600,height=600)
+screen.bgcolor("black")
+screen.title("My Snake Game")
+screen.tracer(0)
+snake = Snake()
+food = Food()
+snake_score = Score()
+screen.listen()
+food.draw()
+screen.onkey(snake.up,"Up")
+screen.onkey(snake.down,"Down")
+screen.onkey(snake.left,"Left")
+screen.onkey(snake.right,"Right")
+is_game_on = True
+while is_game_on:
+    screen.update()
+    time.sleep(0.1)
+    snake.move()
+    if snake.snake_head.distance(food) < 20:
+        food.draw()
+        snake.extend()
+        snake_score.increase_score()
+    if snake.snake_head.xcor() > 270 or snake.snake_head.xcor() < -270 or snake.snake_head.ycor() < -270 or snake.snake_head.ycor() > 270:
+        is_game_on = False
+        snake_score.game_over()
+    for segment in snake.segments[1:]:
+        if snake.snake_head.distance(segment) < 10:
+            is_game_on = False
+            snake_score.game_over()
+screen.exitonclick()
