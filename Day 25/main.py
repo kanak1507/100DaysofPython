@@ -25,6 +25,20 @@ monday = data[data.day == "Monday"]
 print(monday.temp)
 print(monday.condition)
 
+monday_temp_c = monday.temp.values[0]
+print(f"Monday temp: {monday_temp_c}")
+monday_temp_f = monday_temp_c * 9 / 5 + 32
+print(f"Monday temp: {monday_temp_f}")
+
+
+new_dict = {
+    "Names": ["Kanak","Nandani","Palak","Khyati","Khushi"],
+    "Ages": [20,22,22,19,21],
+    "Courses":["BCA","BCA","BBA","B.Tech","B.Com"]
+}
+
+dict1_data = pd.DataFrame(new_dict)
+print(dict1_data)
 
 # with open("weather_data.csv") as weather_file:
 #     weather_reader = weather_file.readlines()
