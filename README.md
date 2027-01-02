@@ -27,7 +27,7 @@ My personal coding journey and project portfolio built while completing Angela Y
 
 ---
 
-### Intermediate: Object-Oriented Programming & GUIs (Days 16–22)
+### Intermediate: Object-Oriented Programming & GUIs (Days 16–23)
 
 | Day | Project | Key Concepts Practiced |
 | :--- | :--- | :--- |
@@ -37,6 +37,17 @@ My personal coding journey and project portfolio built while completing Angela Y
 | **Day 19** | Etch-A-Sketch & Turtle Race | Event listeners (`onkey`), higher-order functions, multiple instances |
 | **Day 20–21** | Snake Game | Class inheritance, `tracer()` animation control, collision detection |
 | **Day 22** | Pong Game | Multi-class OOP architecture, 2D velocity vectors, dual-player controls |
+| **Day 23** | Turtle Crossing | Class inheritance, random car spawning, level scaling, collision detection |
+
+---
+
+### Intermediate: Files & Data (Days 24–25)
+
+| Day | Project | Key Concepts Practiced |
+| :--- | :--- | :--- |
+| **Day 24** | Mail Merge | Reading and writing files, relative paths, `readlines()`, `replace()`, `strip()` |
+| **Day 25** | Weather & Squirrel Data Analysis | CSV files, `pandas` DataFrames and Series, filtering rows, exporting to CSV |
+| **Day 25** | [India States & UTs Quiz](Quiz/read.md) | `pandas` lookups, `turtle` text input and map plotting, saving missed answers |
 
 ---
 
@@ -61,7 +72,8 @@ My personal coding journey and project portfolio built while completing Angela Y
 
 ## Tech Stack
 * **Language:** Python 3
-* **Standard Libraries:** `turtle`, `random`, `time`
+* **Standard Libraries:** `turtle`, `random`, `time`, `csv`
+* **External Libraries:** `pandas` (`pip install pandas`)
 * **IDE:** PyCharm
 README.md
 Displaying README.md.
